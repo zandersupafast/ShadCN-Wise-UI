@@ -12,7 +12,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { ArrowUpCircle, PlusCircle, ChevronDown } from "lucide-react"
+import { ArrowUpCircle, PlusCircle } from "lucide-react"
 
 /**
  * DESIGNER NOTE: Wise-style dashboard — layout and structure only.
@@ -46,31 +46,22 @@ export default function Home() {
         <h2 className="text-sm font-medium text-muted-foreground">Total balance</h2>
         <p className="text-3xl font-bold tracking-tight">1.00 EUR</p>
         <div className="flex flex-wrap gap-2">
-          <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
-            Send
+          <Button size="sm" variant="default">
+            Send money
           </Button>
-          <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
+          <Button size="sm" variant="secondary">
             Add money
           </Button>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button size="sm" variant="outline" className="gap-1">
-                Request
-                <ChevronDown className="size-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start">
-              <DropdownMenuItem>Request from bank account</DropdownMenuItem>
-              <DropdownMenuItem>Request from card</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <Button size="sm" variant="secondary">
+            Request money
+          </Button>
         </div>
       </section>
 
       {/* Currency account cards */}
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {CURRENCY_ACCOUNTS.map((account) => (
-          <Card key={account.code} className="bg-muted/50">
+          <Card key={account.code}>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <span className="text-lg" aria-hidden>{account.flag}</span>
               <CardTitle className="text-base font-medium">{account.label}</CardTitle>
@@ -94,7 +85,7 @@ export default function Home() {
             See all
           </Link>
         </div>
-        <ul className="divide-y divide-border rounded-lg border bg-card">
+        <ul className="divide-y divide-border rounded-lg border bg-background">
           {RECENT_TRANSACTIONS.map((tx) => (
             <li key={tx.id} className="flex items-center gap-4 px-4 py-3">
               <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted">

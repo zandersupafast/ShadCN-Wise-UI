@@ -32,7 +32,11 @@ export function AppSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton asChild isActive>
+                <SidebarMenuButton
+                  asChild
+                  isActive
+                  className="border-0 shadow-none ring-0 focus-visible:ring-0"
+                >
                   <Link href="/" className="flex items-center gap-3">
                     <Home className="size-4" />
                     <span>Home</span>
